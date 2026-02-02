@@ -16,20 +16,17 @@ class BackendInfo:
 
 
 class DetectorBackend(ABC):
-    """
-    Backend contract: accept a BGR frame (numpy array) and return detections.
-    """
 
     @abstractmethod
-    def info(self) -> BackendInfo:  # pragma: no cover
+    def info(self) -> BackendInfo:
         raise NotImplementedError
 
     @abstractmethod
-    def coco_classes(self) -> Sequence[str]:  # pragma: no cover
+    def coco_classes(self) -> Sequence[str]: 
         raise NotImplementedError
 
     @abstractmethod
-    def detect(self, frame_bgr, conf_threshold: float) -> List[Detection]:  # pragma: no cover
+    def detect(self, frame_bgr, conf_threshold: float) -> List[Detection]:
         raise NotImplementedError
 
     def validate_class_filter(self, allowed: Optional[Set[str]]) -> None:

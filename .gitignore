@@ -6,8 +6,4 @@ __pycache__/
 *.avi
 *.mov
 *.mkv
-outputs/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
 

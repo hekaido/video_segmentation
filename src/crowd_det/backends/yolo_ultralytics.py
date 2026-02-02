@@ -3,28 +3,19 @@ from __future__ import annotations
 from typing import List, Sequence
 
 import numpy as np
+import ultralytics
+from ultralytics import YOLO
 
 from .base import BackendInfo, DetectorBackend
 from ..types import Detection
 
 
 class YOLOUltralyticsBackend(DetectorBackend):
-    """
-    YOLO backend via `ultralytics`.
-
-    Notes:
-    - COCO class indexing for Ultralytics YOLO is 0..79.
-    - Input frame is BGR (OpenCV); Ultralytics handles numpy arrays.
-    """
-
     def __init__(self, weights: str = "yolov8n.pt", device: str = "auto"):
-        from ultralytics import YOLO  # lazy import
-
         self._weights = weights
         self._device = device
         self._model = YOLO(weights)
 
-        # Ultralytics: model.names is dict[int,str] or list[str]
         names = self._model.names
         if isinstance(names, dict):
             self._classes = [names[i] for i in range(len(names))]
@@ -32,8 +23,6 @@ class YOLOUltralyticsBackend(DetectorBackend):
             self._classes = list(names)
 
     def info(self) -> BackendInfo:
-        import ultralytics
-
         return BackendInfo(
             name="YOLO (Ultralytics)",
             version=str(getattr(ultralytics, "__version__", "unknown")),
@@ -45,7 +34,6 @@ class YOLOUltralyticsBackend(DetectorBackend):
         return self._classes
 
     def detect(self, frame_bgr, conf_threshold: float) -> List[Detection]:
-        # Ultralytics returns Results list
         results = self._model.predict(
             source=frame_bgr,
             verbose=False,

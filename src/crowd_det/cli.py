@@ -31,7 +31,7 @@ def build_argparser() -> argparse.ArgumentParser:
     p.add_argument(
         "--yolo-weights",
         default="yolov8n.pt",
-        help="Ultralytics YOLO weights name/path (only for --model yolo)",
+        help="Ultralytics YOLO weights name/path",
     )
     p.add_argument("--max-frames", type=int, default=None, help="Process only first N frames")
     p.add_argument("--output-fps", type=float, default=None, help="Override output FPS")
